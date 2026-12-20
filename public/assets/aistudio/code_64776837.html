@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensor Setup &amp; Onboarding — WattSense</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C2D00',
+        'success': '#276958',
+        'on-success': '#FFFFFF',
+        'success-container': '#AEF0DA',
+        'on-success-container': '#00382C',
+        'light-primary': '#932C17',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B4432C',
+        'light-on-primary-container': '#FFE2DC',
+        'light-secondary': '#276958',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF0DA',
+        'light-on-secondary-container': '#00382C',
+        'light-tertiary': '#005869',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007288',
+        'light-on-tertiary-container': '#C1EFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FCDBD5',
+        'light-on-surface-variant': '#58423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#B4432C',
+        'dark-on-primary-container': '#FFE2DC',
+        'dark-secondary': '#92D3BF',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#035141',
+        'dark-on-secondary-container': '#81C2AE',
+        'dark-tertiary': '#80D2EB',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#007288',
+        'dark-on-tertiary-container': '#C1EFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#58423D',
+        'dark-on-surface-variant': '#DFC0B9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A73923',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Task Flow Contextual Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../dashboard/LiveWasteDashboard.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Back to Dashboard</span>
+        </a>
+
+        <div class="inline-flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">WattSense Setup</span>
+        </div>
+
+        <span id="step-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Step 1 of 3</span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md md:px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Step Progress Bar -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div id="bar-1" class="h-1.5 rounded-full bg-light-primary"></div>
+          <div id="bar-2" class="h-1.5 rounded-full bg-light-surface-container-highest"></div>
+          <div id="bar-3" class="h-1.5 rounded-full bg-light-surface-container-highest"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">1. Site Profile</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">2. Meter Connection</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">3. Baseline Check</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Site Profile -->
+      <section id="step-1" class="step-panel flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Tell us about the site you are monitoring</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">WattSense tailors expected idle baselines to your building type and local utility tariff.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <button type="button" onclick="pickSiteType(&#39;home&#39;, this)" class="site-type-btn h-full text-left p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">home</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Home / Apartment</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">HVAC, water heater, EV &amp; standby loads</span>
+          </button>
+
+          <button type="button" onclick="pickSiteType(&#39;commercial&#39;, this)" class="site-type-btn h-full text-left p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">apartment</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Commercial Office</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rooftop units, lighting zones &amp; chillers</span>
+          </button>
+
+          <button type="button" onclick="pickSiteType(&#39;industrial&#39;, this)" class="site-type-btn h-full text-left p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">factory</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Industrial Plant</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Compressors, motors &amp; shift lines</span>
+          </button>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="site-name" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Site name</label>
+            <input id="site-name" type="text" value="Oakridge Residence" class="rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="tariff-rate" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Blended electricity rate ($/kWh)</label>
+            <input id="tariff-rate" type="text" value="0.18" class="rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md tabular-nums px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </article>
+
+        <div class="flex justify-end">
+          <!-- COMPONENT: button-primary -->
+          <button type="button" onclick="goToStep(2)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm min-h-11 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Continue to Meter Connection</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: Meter Connection -->
+      <section id="step-2" hidden class="step-panel flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Connect your energy data source</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Start with a utility meter link, a panel clamp gateway, or a 30-day interval CSV.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <label class="p-gutter-lg rounded-md bg-light-surface-container-lowest border-2 border-light-primary flex items-start gap-gutter-md cursor-pointer">
+            <input type="radio" name="source" checked class="mt-1 text-light-primary focus:ring-light-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Utility Smart Meter Sync (Green Button / OAuth)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">No hardware required. Pulls 15-minute intervals automatically.</span>
+            </div>
+          </label>
+
+          <label class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md cursor-pointer">
+            <input type="radio" name="source" class="mt-1 text-light-primary focus:ring-light-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">WattSense Panel Clamp Gateway</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1-second circuit-level telemetry via Wi-Fi or Ethernet bridge.</span>
+            </div>
+          </label>
+
+          <label class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-gutter-md cursor-pointer">
+            <input type="radio" name="source" class="mt-1 text-light-primary focus:ring-light-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Upload Utility CSV / Green Button XML</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Run an instant one-time waste audit on historical bills.</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <button type="button" onclick="goToStep(1)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-11 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Back</span>
+          </button>
+          <button type="button" onclick="goToStep(3)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm min-h-11 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Verify &amp; Calibrate</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Baseline Calibration -->
+      <section id="step-3" hidden class="step-panel flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Baseline ready — 14 circuits detected</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live telemetry is streaming. WattSense will flag overnight drift automatically.</p>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Initial Calibration Check</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Connected</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Live Load</span>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">4.8 kW</p>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Expected Baseline</span>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface-variant tabular-nums">3.0 kW</p>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tariff</span>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$0.18/kWh</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <button type="button" onclick="goToStep(2)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-11 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Back</span>
+          </button>
+          <a href="../dashboard/LiveWasteDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm min-h-11 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Launch Live Dashboard</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function pickSiteType(type, el) {
+      document.querySelectorAll('.site-type-btn').forEach(function (btn) {
+        btn.classList.remove('border-2', 'border-light-primary');
+        btn.classList.add('border', 'border-light-outline-variant');
+      });
+      el.classList.remove('border', 'border-light-outline-variant');
+      el.classList.add('border-2', 'border-light-primary');
+
+      const nameInput = document.getElementById('site-name');
+      if (type === 'home') nameInput.value = 'Oakridge Residence';
+      if (type === 'commercial') nameInput.value = 'Northgate Office';
+      if (type === 'industrial') nameInput.value = 'Westside Plant';
+    }
+
+    function goToStep(step) {
+      document.querySelectorAll('.step-panel').forEach(function (p) {
+        p.setAttribute('hidden', '');
+      });
+      document.getElementById('step-' + step).removeAttribute('hidden');
+      document.getElementById('step-counter').textContent = 'Step ' + step + ' of 3';
+
+      for (let i = 1; i <= 3; i++) {
+        const bar = document.getElementById('bar-' + i);
+        if (i <= step) {
+          bar.classList.add('bg-light-primary');
+          bar.classList.remove('bg-light-surface-container-highest');
+        } else {
+          bar.classList.remove('bg-light-primary');
+          bar.classList.add('bg-light-surface-container-highest');
+        }
+      }
+    }
+  </script>
+
+
+</body></html>

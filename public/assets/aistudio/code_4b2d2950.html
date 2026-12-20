@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Energy Waste Dashboard — WattSense</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C2D00',
+        'success': '#276958',
+        'on-success': '#FFFFFF',
+        'success-container': '#AEF0DA',
+        'on-success-container': '#00382C',
+        'light-primary': '#932C17',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B4432C',
+        'light-on-primary-container': '#FFE2DC',
+        'light-secondary': '#276958',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF0DA',
+        'light-on-secondary-container': '#00382C',
+        'light-tertiary': '#005869',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007288',
+        'light-on-tertiary-container': '#C1EFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FCDBD5',
+        'light-on-surface-variant': '#58423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#B4432C',
+        'dark-on-primary-container': '#FFE2DC',
+        'dark-secondary': '#92D3BF',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#035141',
+        'dark-on-secondary-container': '#81C2AE',
+        'dark-tertiary': '#80D2EB',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#007288',
+        'dark-on-tertiary-container': '#C1EFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#58423D',
+        'dark-on-surface-variant': '#DFC0B9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A73923',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../landing/EnergyWasteLanding.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">WattSense</span>
+          </a>
+
+          <nav aria-label="Workspace navigation" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../dashboard/LiveWasteDashboard.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Dashboard</span>
+            </a>
+            <a href="../alerts/AnomalyAlertCenter.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Alert Center</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-primary text-light-on-primary tabular-nums">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">4</span>
+              </span>
+            </a>
+            <a href="../reports/UsageSavingsReport.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Savings Report</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <label for="site-select" class="sr-only">Select monitored site</label>
+          <select id="site-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg py-gutter-xs px-gutter-md focus:border-light-primary focus:ring-light-primary">
+            <option value="all">All Sites (3)</option>
+            <option value="oakridge">Oakridge Home</option>
+            <option value="northgate">Northgate Office</option>
+            <option value="westside">Westside Plant</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header & Time Window Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Live energy waste dashboard</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Real-time load vs. expected baseline across 14 active circuits</p>
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Time window" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+            <button role="tab" aria-selected="true" tabindex="0" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-body text-label-md">24 Hours</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-md" class="font-body text-label-md">7 Days</span>
+            </button>
+            <button role="tab" aria-selected="false" tabindex="-1" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-md" class="font-body text-label-md">30 Days</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top KPI Row -->
+      <section aria-label="Key waste metrics" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Current Active Waste</h2>
+            <!-- COMPONENT: badge-error -->
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Above Baseline</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-md" class="font-headline text-display-md text-light-primary tabular-nums">18.4 kW</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">$2.94/hr avoidable draw right now</p>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Avoidable Waste Today</h2>
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">4 Open Alerts</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface tabular-nums">142.8 kWh</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Est. $24.10 wasted since 00:00</p>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Verified Savings MTD</h2>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">-16.4% Load</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-md" class="font-headline text-display-md text-light-secondary tabular-nums">$1,240</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">7,420 kWh recovered this month</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Chart + Top Offending Zones -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Load vs Baseline Chart -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-8 p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-lg">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">24-hour load vs. expected baseline</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Shaded terracotta bands highlight avoidable off-hours consumption</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-on-surface-variant">
+                <span class="w-3 h-0.5 bg-light-primary inline-block"></span>
+                <span data-design-text-token="label-sm">Actual (kW)</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-on-surface-variant">
+                <span class="w-3 h-0.5 bg-light-tertiary inline-block"></span>
+                <span data-design-text-token="label-sm">Baseline (kW)</span>
+              </span>
+            </div>
+          </header>
+
+          <div class="w-full overflow-hidden">
+            <svg viewBox="0 0 720 240" class="w-full h-56" role="img" aria-label="24 hour energy load versus expected baseline chart">
+              <!-- Horizontal gridlines -->
+              <line x1="40" y1="30" x2="700" y2="30" stroke="#E5E2DD" stroke-width="1"></line>
+              <line x1="40" y1="80" x2="700" y2="80" stroke="#E5E2DD" stroke-width="1"></line>
+              <line x1="40" y1="130" x2="700" y2="130" stroke="#E5E2DD" stroke-width="1"></line>
+              <line x1="40" y1="180" x2="700" y2="180" stroke="#E5E2DD" stroke-width="1"></line>
+
+              <!-- Y-axis labels -->
+              <text x="8" y="34" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">80kW</text>
+              <text x="8" y="84" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">60kW</text>
+              <text x="8" y="134" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">40kW</text>
+              <text x="8" y="184" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">20kW</text>
+
+              <!-- Waste shaded area -->
+              <polygon points="40,142 120,136 200,140 280,104 360,72 440,68 520,86 600,118 700,132 700,168 600,162 520,132 440,94 360,88 280,112 200,168 120,170 40,172" fill="#FFDAD3" fill-opacity="0.65"></polygon>
+
+              <!-- Expected Baseline Curve -->
+              <polyline fill="none" stroke="#005869" stroke-width="2.5" stroke-dasharray="5 4" points="40,172 120,170 200,168 280,112 360,88 440,94 520,132 600,162 700,168"></polyline>
+
+              <!-- Actual Draw Curve -->
+              <polyline fill="none" stroke="#932C17" stroke-width="3" points="40,142 120,136 200,140 280,104 360,72 440,68 520,86 600,118 700,132"></polyline>
+
+              <!-- X-axis labels -->
+              <text x="40" y="212" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">00:00</text>
+              <text x="200" y="212" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">06:00</text>
+              <text x="360" y="212" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">12:00</text>
+              <text x="520" y="212" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">18:00</text>
+              <text x="665" y="212" fill="#58423D" font-size="11" font-family="Source Code Pro, monospace">23:59</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Top Offending Circuits -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-4 p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Top offending zones</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ranked by avoidable daily cost</p>
+            </header>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Compressed Air Line B</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Westside Plant • Idle leak</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">$48.20/d</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">HVAC Unit 3 (North Wing)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Northgate Office • Overnight</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">$18.40/d</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hot Water Recirculation</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Oakridge Home • 24/7 loop</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$4.85/d</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <!-- COMPONENT: button-primary -->
+            <a href="../alerts/AnomalyAlertCenter.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Review All 4 Alerts</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Live Circuit Telemetry Table -->
+      <section aria-label="Circuit telemetry breakdown">
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Monitored zones &amp; circuits</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Updated 12s ago</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Zone</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Site &amp; Sector</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Live Draw</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Baseline</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Waste</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Compressed Air Line B</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Westside Plant • Industrial</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">28.4 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">17.2 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+11.2 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+                      <span data-design-text-token="label-sm" class="font-body text-label-sm">Critical Waste</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">HVAC Unit 3 (North Wing)</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Northgate Office • Commercial</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">14.6 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">10.4 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+4.2 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+                      <span data-design-text-token="label-sm" class="font-body text-label-sm">Critical Waste</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hot Water Recirculation</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Oakridge Home • Residential</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2.1 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0.3 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">+1.8 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                      <span data-design-text-token="label-sm" class="font-body text-label-sm">Idle Drift</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Server Room Chiller</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Northgate Office • Commercial</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">6.2 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">6.4 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">0.0 kW</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                      <span data-design-text-token="label-sm" class="font-body text-label-sm">Optimal</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

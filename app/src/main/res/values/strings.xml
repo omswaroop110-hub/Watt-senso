@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">WattSense</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_patrol">Patrol</string>
+    <string name="nav_reports">Reports</string>
+    <string name="cd_open_setup">Open classroom setup and tariff settings</string>
+    <string name="cd_toggle_theme">Toggle dark and light theme</string>
+    <string name="cd_snipe_circuit">Turn off wasted circuit</string>
+    <string name="cd_share_report">Share energy audit summary</string>
+    <string name="cd_close_sheet">Close panel</string>
+    <string name="sample_telemetry_notice">Sample classroom telemetry • interactive controls</string>
+    <string name="error_load_failed">Could not load classroom data. Please retry.</string>
+</resources>

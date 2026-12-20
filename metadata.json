@@ -1,0 +1,6 @@
+{
+  "name": "WattSense",
+  "description": "Playful, realistic classroom energy waste detector with live load tracking, anomaly alerts, ambient light patrol scanner, and savings reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
